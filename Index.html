@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komal Lal | Profile</title>
+  <link rel="icon" href="data:,">
+
+  <!-- Apply the preference before the page is painted. -->
+  <script>
+    (() => {
+      let saved;
+
+      try {
+        saved = localStorage.getItem("avefold-theme");
+      } catch {}
+
+      const dark = window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      document.documentElement.dataset.theme =
+        saved === "light" || saved === "dark"
+          ? saved
+          : dark ? "dark" : "light";
+    })();
+  </script>
+
+  <style>
+    /* Light theme */
+    :root {
+      color-scheme: light;
+      --bg: #eef4ff;
+      --glow: #c9ddff;
+      --glow-secondary: #e0eaff;
+      --surface: #ffffff;
+      --glass: rgba(255, 255, 255, .76);
+      --text: #17243b;
+      --muted: #42536d;
+      --line: #aebfda;
+      --accent: #174fc4;
+      --accent-text: #ffffff;
+      --badge: #e0ebff;
+      --badge-text: #1742a0;
+      --focus: #174fc4;
+      --shadow: 0 20px 60px rgba(35, 65, 112, .15);
+    }
+
+    /* Dark theme */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1425;
+      --glow: #1b365c;
+      --glow-secondary: #152945;
+      --surface: #17243a;
+      --glass: rgba(20, 34, 57, .76);
+      --text: #f2f6ff;
+      --muted: #c0cde2;
+      --line: #526581;
+      --accent: #a9ccff;
+      --accent-text: #10213c;
+      --badge: #233c62;
+      --badge-text: #d4e5ff;
+      --focus: #a9ccff;
+      --shadow: 0 20px 60px rgba(0, 0, 0, .3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      isolation: isolate;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    /* Layered gradients sit behind the content. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(
+          ellipse at 15% 12%,
+          var(--glow),
+          transparent 60%
+        ),
+        radial-gradient(
+          ellipse at 90% 80%,
+          var(--glow-secondary),
+          transparent 55%
+        );
+      background-size: 115% 115%;
+    }
+
+    .page {
+      width: min(100%, 880px);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .control, .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Show the icon for the available theme action. */
+    .sun, :root[data-theme="dark"] .moon {
+      display: none;
+    }
+
+    :root[data-theme="dark"] .sun {
+      display: block;
+    }
+
+    .card {
+      padding: 24px 20px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+
+    /* Use an opaque surface if backdrop blur is unsupported. */
+    @supports (backdrop-filter: blur(12px)) or
+      (-webkit-backdrop-filter: blur(12px)) {
+      .card {
+        background-color: var(--glass);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+    }
+
+    .identity {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4c8aff, #6c63d9);
+    }
+
+    .avatar span {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--badge);
+      color: var(--badge-text);
+      font-size: 1.6rem;
+      font-weight: 750;
+    }
+
+    h1, h2, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+
+    .role {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 1.125rem;
+    }
+
+    .section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 1.125rem;
+      letter-spacing: -.02em;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .skill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--badge);
+      color: var(--badge-text);
+      font-size: .95rem;
+      font-weight: 650;
+    }
+
+    .email {
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 2;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+
+    /* Used only during the legacy clipboard fallback. */
+    .copy-helper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    /* Tablet */
+    @media (min-width: 600px) {
+      .page {
+        padding: 40px 24px 64px;
+      }
+
+      .card {
+        padding: 36px;
+      }
+
+      .identity {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    /* Desktop */
+    @media (min-width: 1024px) {
+      .page {
+        padding-top: 64px;
+      }
+
+      .card {
+        padding: 44px;
+      }
+    }
+
+    /* Enable motion only when the user permits it. */
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        animation: drift 24s ease-in-out infinite alternate;
+      }
+
+      .card {
+        animation: arrive 500ms ease-out;
+      }
+
+      .card, .control, .action, .skill {
+        transition:
+          transform 180ms ease,
+          background-color 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease;
+      }
+
+      body.theme-ready {
+        transition:
+          background-color 180ms ease,
+          color 180ms ease;
+      }
+
+      .toast {
+        transition: opacity 180ms ease;
+      }
+
+      @media (hover: hover) {
+        .card:hover {
+          transform: translateY(-3px);
+        }
+
+        .control:hover, .action:hover, .skill:hover {
+          transform: translateY(-2px);
+        }
+      }
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drift {
+      from {
+        background-position: 0% 0%;
+      }
+
+      to {
+        background-position: 20% 15%;
+      }
+    }
+
+    /* Disable motion for users who request reduced motion. */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="topbar">
+      <span class="brand">AveFold / Profile</span>
+
+      <button
+        class="control"
+        id="theme-toggle"
+        type="button"
+      >
+        <svg
+          class="icon moon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M20 15.5A8.5 8.5 0 0 1 8.5 4
+               8.5 8.5 0 1 0 20 15.5Z"
+          />
+        </svg>
+
+        <svg
+          class="icon sun"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="12" cy="12" r="4"/>
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2
+               M5 5l1.5 1.5m11 11L19 19
+               M5 19l1.5-1.5m11-11L19 5"
+          />
+        </svg>
+
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+
+    <article class="card" aria-labelledby="profile-name">
+      <header class="identity">
+        <div class="avatar" aria-hidden="true">
+          <span>KL</span>
+        </div>
+
+        <div>
+          <h1 id="profile-name">Komal Lal</h1>
+          <p class="role">
+            Software Developer | React Native Developer
+          </p>
+        </div>
+      </header>
+
+      <section
+        class="section"
+        aria-labelledby="skills-heading"
+      >
+        <h2 id="skills-heading">Primary technical skills</h2>
+
+        <ul class="skills">
+          <li class="skill">TypeScript</li>
+          <li class="skill">JavaScript</li>
+          <li class="skill">React Native</li>
+        </ul>
+      </section>
+
+      <section
+        class="section"
+        aria-labelledby="contact-heading"
+      >
+        <h2 id="contact-heading">Contact &amp; resources</h2>
+
+        <p class="email" id="email">
+          lalkomal805@gmail.com
+        </p>
+
+        <div class="actions">
+          <button
+            class="action primary"
+            id="copy-email"
+            type="button"
+          >
+            Copy email
+          </button>
+
+          <a
+            class="action"
+            id="linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Komal Lal's LinkedIn profile (opens in a new tab)"
+          >
+            LinkedIn
+          </a>
+
+          <a
+            class="action"
+            id="resume"
+            download
+          >
+            Download resume
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Announce copy results to assistive technology. -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <script>
+    (() => {
+      const LINKEDIN_URL =
+        "https://www.linkedin.com/in/lalkomal";
+
+      const RESUME_FILE = "resume.pdf";
+
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const label = document.getElementById("theme-label");
+      const toast = document.getElementById("toast");
+
+      const email = document.getElementById("email")
+        .textContent.trim();
+
+      const systemTheme = window.matchMedia
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+
+      let explicitTheme = false;
+      let toastTimer;
+
+      // Set the real resource destinations.
+      document.getElementById("linkedin").href = LINKEDIN_URL;
+      document.getElementById("resume").href = RESUME_FILE;
+
+      try {
+        const saved = localStorage.getItem("avefold-theme");
+        explicitTheme = saved === "light" || saved === "dark";
+      } catch {}
+
+      function updateThemeLabel() {
+        label.textContent =
+          root.dataset.theme === "dark"
+            ? "Light mode"
+            : "Dark mode";
+      }
+
+      updateThemeLabel();
+
+      toggle.addEventListener("click", () => {
+        root.dataset.theme =
+          root.dataset.theme === "dark" ? "light" : "dark";
+
+        explicitTheme = true;
+        updateThemeLabel();
+
+        try {
+          localStorage.setItem(
+            "avefold-theme",
+            root.dataset.theme
+          );
+        } catch {}
+      });
+
+      // Follow system changes until the user selects a theme.
+      if (systemTheme && systemTheme.addEventListener) {
+        systemTheme.addEventListener("change", event => {
+          if (!explicitTheme) {
+            root.dataset.theme = event.matches
+              ? "dark"
+              : "light";
+
+            updateThemeLabel();
+          }
+        });
+      }
+
+      // Avoid transitions during initial theme application.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add("theme-ready");
+        });
+      });
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+
+        toast.textContent = message;
+        toast.classList.add("visible");
+
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("visible");
+          toast.textContent = "";
+        }, 4500);
+      }
+
+      // Restore focus after the legacy copy attempt.
+      function fallbackCopy(text) {
+        const previousFocus = document.activeElement;
+        const helper = document.createElement("textarea");
+
+        helper.className = "copy-helper";
+        helper.value = text;
+        helper.readOnly = true;
+        helper.tabIndex = -1;
+        helper.setAttribute(
+          "aria-label",
+          "Temporary email copy field"
+        );
+
+        document.body.appendChild(helper);
+
+        try {
+          helper.focus();
+          helper.select();
+
+          return document.execCommand("copy");
+        } catch {
+          return false;
+        } finally {
+          helper.remove();
+
+          if (previousFocus instanceof HTMLElement) {
+            previousFocus.focus();
+          }
+        }
+      }
+
+      document.getElementById("copy-email")
+        .addEventListener("click", async () => {
+          let copied = false;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(email);
+              copied = true;
+            } catch {}
+          }
+
+          if (!copied) {
+            copied = fallbackCopy(email);
+          }
+
+          showToast(
+            copied
+              ? "Email copied to clipboard."
+              : "Copy failed. Select the email and copy it manually."
+          );
+        });
+    })();
+  </script>
+</body>
+</html>
